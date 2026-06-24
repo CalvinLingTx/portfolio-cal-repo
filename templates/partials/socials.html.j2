@@ -1,0 +1,11 @@
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact Me!</h2>
+  {% if socials %}
+  <nav aria-label="Social links">
+    {% set icons_only = false %}
+    {% include "partials/social_links.html.j2" %}
+  </nav>
+  {% else %}
+  <p>No social links yet.</p>
+  {% endif %}
+</section>

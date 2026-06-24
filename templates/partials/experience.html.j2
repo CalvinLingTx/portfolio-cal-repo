@@ -1,0 +1,37 @@
+<section id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  {% if experience %}
+  <ol class="experience-list">
+    {% for role in experience %}
+    <li>
+      <article>
+        <header>
+          <h3>
+            {{ role.title }} &middot;
+            {% if role.url %}
+            <a href="{{ role.url }}" rel="noopener" target="_blank">{{ role.company }}</a>
+            {% else %}
+            {{ role.company }}
+            {% endif %}
+          </h3>
+          <p>
+            <time datetime="{{ role.start }}">{{ role.start }}</time>
+            &mdash;
+            <time datetime="{{ role.end }}">{{ role.end }}</time>
+          </p>
+        </header>
+        {% if role.bullets %}
+        <ul>
+          {% for bullet in role.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No experience entries yet.</p>
+  {% endif %}
+</section>

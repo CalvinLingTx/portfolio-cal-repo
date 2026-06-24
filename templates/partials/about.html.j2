@@ -1,0 +1,21 @@
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About Me:</h2>
+  <div class="about-content">
+    {% if avatar %}
+    <div class="about-photo">
+      <img
+        class="avatar"
+        src="{{ avatar }}"
+        alt="Portrait of {{ person.name }}"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    {% endif %}
+    <div class="about-text">
+      {% if person.summary %}
+      <p>{{ person.summary }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

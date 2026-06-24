@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}" />
+    <link rel="canonical" href="{{ page.canonical_url }}" />
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ page.title }}" />
+    <meta property="og:description" content="{{ page.description }}" />
+    <meta property="og:url" content="{{ page.canonical_url }}" />
+    {% if page.og_image %}
+    <meta property="og:image" content="{{ page.og_image }}" />
+    {% endif %}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title }}" />
+    <meta name="twitter:description" content="{{ page.description }}" />
+    {% if page.og_image %}
+    <meta name="twitter:image" content="{{ page.og_image }}" />
+    {% endif %}
+
+    <script type="application/ld+json">
+      {{ json_ld | safe }}
+    </script>
+
+    {# Theme bootstrap: runs before paint so a saved preference doesn't flash the wrong theme. #}
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css"
+    />
+    <link rel="stylesheet" href="{{ 'style.css' | asset_url }}" />
+  </head>
+  <body>
+    {% include "partials/theme_toggle.html.j2" %}
+    <header>
+      <hgroup>
+        <h1>{{ person.name }}</h1>
+        {% if person.role or person.location %}
+        <p>
+          {% if person.role %}{{ person.role }}{% endif %}
+          {% if person.role and person.location %} &middot; {% endif %}
+          {% if person.location %}{{ person.location }}{% endif %}
+        </p>
+        {% endif %}
+        {% if socials %}
+        <nav class="header-socials" aria-label="Social links">
+          {% set icons_only = true %}
+          {% include "partials/social_links.html.j2" %}
+        </nav>
+        {% endif %}
+      </hgroup>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <small>&copy; {{ year }} {{ person.name }}.</small>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.hidden = false;
+
+        function resolvedTheme() {
+          var attr = document.documentElement.getAttribute('data-theme');
+          if (attr === 'light' || attr === 'dark') return attr;
+          return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        btn.setAttribute('aria-pressed', String(resolvedTheme() === 'dark'));
+
+        btn.addEventListener('click', function () {
+          var next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          btn.setAttribute('aria-pressed', String(next === 'dark'));
+        });
+      })();
+    </script>
+  </body>
+</html>

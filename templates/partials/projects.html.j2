@@ -1,0 +1,29 @@
+<section id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  {% if projects %}
+  <div class="project-grid">
+    {% for project in projects %}
+    <article class="project-card">
+      <img
+        src="{{ project.screenshot | asset_url }}"
+        alt="{{ project.alt }}"
+        loading="lazy"
+        decoding="async"
+      />
+      <header class="project-card-title">
+        <h3>{{ project.name }}</h3>
+      </header>
+      <p class="project-card-description">{{ project.description }}</p>
+      <p class="project-card-tech">
+        {% if project.tech %}
+        {% for item in project.tech %}<small>{{ item }}</small>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+        {% endif %}
+      </p>
+      {% include "partials/project_links.html.j2" %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No projects yet.</p>
+  {% endif %}
+</section>

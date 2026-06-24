@@ -1,0 +1,13 @@
+      {% if project.links %}
+      <footer class="project-links">
+        {% for link in project.links %}
+        {% if link.href %}
+        <a href="{{ link.href | asset_url }}" rel="noopener" target="_blank">{{ link.label }}</a>
+        {% elif link.note %}
+        <span class="project-link-note">{{ link.label }} ({{ link.note }})</span>
+        {% else %}
+        <span class="project-link-note">{{ link.label }}</span>
+        {% endif %}
+        {% endfor %}
+      </footer>
+      {% endif %}

@@ -1,0 +1,21 @@
+<ul class="socials{% if icons_only %} socials-icons-only{% endif %}">
+  {% for social in socials %}
+  <li>
+    <a
+      class="social-link"
+      href="{{ social.href }}"
+      rel="noopener me"
+      target="_blank"
+      {% if icons_only %}aria-label="{{ social.label }}"{% endif %}
+    >
+      {% if social.icon %}
+      {% set icon = social.icon %}
+      {% include "partials/social_icon.html.j2" %}
+      {% endif %}
+      {% if not icons_only %}
+      <span>{{ social.label }}</span>
+      {% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>

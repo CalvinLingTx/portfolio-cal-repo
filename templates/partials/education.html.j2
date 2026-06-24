@@ -1,0 +1,37 @@
+<section id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  {% if education %}
+  <ol class="experience-list">
+    {% for entry in education %}
+    <li>
+      <article>
+        <header>
+          <h3>
+            {{ entry.degree }} &middot;
+            {% if entry.url %}
+            <a href="{{ entry.url }}" rel="noopener" target="_blank">{{ entry.institution }}</a>
+            {% else %}
+            {{ entry.institution }}
+            {% endif %}
+          </h3>
+          <p>
+            <time datetime="{{ entry.start }}">{{ entry.start }}</time>
+            &mdash;
+            <time datetime="{{ entry.end }}">{{ entry.end }}</time>
+          </p>
+        </header>
+        {% if entry.bullets %}
+        <ul>
+          {% for bullet in entry.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No education entries yet.</p>
+  {% endif %}
+</section>

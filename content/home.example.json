@@ -1,0 +1,98 @@
+{
+  "page": {
+    "title": "Your Name | Portfolio",
+    "description": "Portfolio of Your Name - selected work, experience, and ways to get in touch.",
+    "canonical_url": "https://example.com",
+    "og_image": "https://example.com/og.png",
+    "lang": "en"
+  },
+  "person": {
+    "name": "Your Name",
+    "role": "Your Role | Your Other Role",
+    "location": "",
+    "summary": "Short bio in one or two paragraphs. Replace this with a description of who you are, what you do, and the kinds of problems you like working on.\n\nThe build preserves blank lines, so use them to break the bio into readable chunks.",
+    "avatar": "https://placehold.co/512x512?text=Avatar"
+  },
+  "experience": [
+    {
+      "company": "Example Company",
+      "title": "Senior Example Engineer",
+      "start": "2024-01",
+      "end": "present",
+      "url": "https://example.com/",
+      "bullets": [
+        "What you owned or led - quantify impact when you can.",
+        "A concrete technical or process improvement you shipped.",
+        "A collaboration or mentoring win."
+      ]
+    },
+    {
+      "company": "Previous Example",
+      "title": "Example Intern",
+      "start": "2022-06",
+      "end": "2022-09",
+      "url": "https://example.com/",
+      "bullets": [
+        "What you built and which technologies you used.",
+        "A lesson learned or a metric you moved."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example University",
+      "degree": "BSc in Example Studies",
+      "start": "2018",
+      "end": "2022",
+      "url": "https://example.com/",
+      "bullets": [
+        "Thesis title, GPA, honours, or other notable details."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Example Project Alpha",
+      "description": "One-sentence description of what this project does and why it matters.",
+      "screenshot": "https://placehold.co/1280x720?text=Project+Alpha",
+      "alt": "Screenshot of Example Project Alpha.",
+      "tech": ["Python", "FastAPI", "Postgres"],
+      "links": [
+        { "label": "Live", "href": "https://example.com/" },
+        { "label": "GitHub", "href": "https://github.com/your-handle/example-alpha" }
+      ]
+    },
+    {
+      "name": "Example Project Beta",
+      "description": "Demonstrates a project where source or live link is not available.",
+      "screenshot": "https://placehold.co/1280x720?text=Project+Beta",
+      "alt": "Screenshot of Example Project Beta.",
+      "tech": ["TypeScript", "React"],
+      "links": [
+        { "label": "GitHub", "href": null, "note": "private repo" }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/your-handle",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/your-handle/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "ResearchGate",
+      "href": "https://www.researchgate.net/profile/Your-Name",
+      "icon": "researchgate"
+    },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=YOUR_USER_ID&hl=en",
+      "icon": "google-scholar"
+    }
+  ]
+}

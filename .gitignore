@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local environment (template lives in .env.example)
+.env
+.env.local
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Personal content - template ships only *.example.json variants.
+# Override this rule in a downstream private repo to track your real content.
+content/*.json
+!content/*.example.json
+
+# Media - template assumes images live on a CDN (e.g. Cloudflare R2).
+assets/images/
+
