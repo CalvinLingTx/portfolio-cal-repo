@@ -1,4 +1,4 @@
-# portfolio-cal-repo-Repo
+# portfolio-cal-repo
 
 A JSON-driven, statically-generated single-page portfolio template. Content lives in `content/*.json`, a Python script renders it through Jinja2 templates to plain HTML, and the resulting `dist/` is deployed to Cloudflare Pages from GitHub Actions. Media is expected to live on a CDN (e.g. a public Cloudflare R2 bucket); the JSON references it by absolute URL.
 
